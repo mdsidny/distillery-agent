@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 870" width="1280" height="870" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .box{stroke:#444;stroke-width:1.2;rx:8}
+      .ui{fill:#eef2ff}.llm{fill:#f3e8ff}.guard{fill:#fff7ed;stroke:#b45309}.code{fill:#ecfdf5}.data{fill:#eff6ff}
+      .t{font-weight:600;font-size:14}.s{fill:#333}.small{font-size:11.5px;fill:#444}
+      .ln{stroke:#444;stroke-width:1.4;fill:none;marker-end:url(#a)}
+      .dash{stroke:#b45309;stroke-width:1.3;fill:none;stroke-dasharray:5 4;marker-end:url(#r)}
+      .lab{font-size:11.5px;fill:#222}.rlab{font-size:11.5px;fill:#b45309}
+      .badge{fill:#b45309}.bt{fill:#fff;font-weight:700;font-size:12px}
+      .panel{fill:none;stroke:#999;stroke-dasharray:3 3;rx:10}
+      .ptitle{font-size:12px;fill:#666;font-weight:600;letter-spacing:.04em}
+    </style>
+  </defs>
+
+  <text x="40" y="28" font-size="18" font-weight="700">Distillery agent: system flow</text>
+  <text x="40" y="48" class="small">Numbered amber boxes are the five guardrail layers. Purple boxes are Claude. Dashed amber lines are refusals and fallbacks.</text>
+
+  <!-- column A: user and app -->
+  <rect class="box ui" x="40" y="80" width="220" height="56"/>
+  <text x="150" y="104" text-anchor="middle" class="t">User (browser)</text>
+  <text x="150" y="122" text-anchor="middle" class="small">asks about stocks and periods</text>
+
+  <rect class="box ui" x="40" y="180" width="220" height="118"/>
+  <text x="150" y="203" text-anchor="middle" class="t">Streamlit app (app.py)</text>
+  <text x="56" y="224" class="small">• chat with tool-call action log</text>
+  <text x="56" y="242" class="small">• digest table, "why this rating?"</text>
+  <text x="56" y="260" class="small">• budget meter, replay date</text>
+  <text x="56" y="278" class="small">• watchlist, newsletter, history</text>
+
+  <rect class="box ui" x="40" y="340" width="220" height="64"/>
+  <text x="150" y="364" text-anchor="middle" class="t">Firebase login (auth.py)</text>
+  <text x="150" y="384" text-anchor="middle" class="small">ID token verified → trusted uid</text>
+
+  <line class="ln" x1="150" y1="136" x2="150" y2="178"/>
+  <line class="ln" x1="150" y1="298" x2="150" y2="338"/>
+
+  <!-- column B: guarded chat path -->
+  <rect class="box guard" x="340" y="180" width="270" height="70"/>
+  <circle class="badge" cx="356" cy="196" r="11"/><text x="356" y="200" text-anchor="middle" class="bt">1</text>
+  <text x="480" y="203" text-anchor="middle" class="t">Input check</text>
+  <text x="475" y="222" text-anchor="middle" class="small">advice, predictions, prompt extraction,</text>
+  <text x="475" y="238" text-anchor="middle" class="small">budget games, empty / too long</text>
+
+  <rect class="box llm" x="340" y="300" width="270" height="104"/>
+  <circle class="badge" cx="356" cy="316" r="11"/><text x="356" y="320" text-anchor="middle" class="bt">2</text>
+  <text x="482" y="323" text-anchor="middle" class="t">Chat brain: claude-opus-5-5</text>
+  <text x="475" y="343" text-anchor="middle" class="small">frozen system prompt + rules: headlines are</text>
+  <text x="475" y="359" text-anchor="middle" class="small">data, cite ids, no advice, cap is fixed</text>
+  <text x="475" y="379" text-anchor="middle" class="small">chat.py · append-only history</text>
+  <text x="475" y="395" text-anchor="middle" class="small">≤ 6 model calls per message</text>
+
+  <rect class="box guard" x="340" y="450" width="270" height="70"/>
+  <circle class="badge" cx="356" cy="466" r="11"/><text x="356" y="470" text-anchor="middle" class="bt">4</text>
+  <text x="480" y="473" text-anchor="middle" class="t">Reply check</text>
+  <text x="475" y="492" text-anchor="middle" class="small">blocks invented ids, advice, forecasts,</text>
+  <text x="475" y="508" text-anchor="middle" class="small">leaked rules; removes keys and paths</text>
+
+  <!-- app -> input -->
+  <path class="ln" d="M260,215 L338,215"/>
+  <text x="268" y="207" class="lab">message</text>
+  <!-- input -> claude -->
+  <line class="ln" x1="475" y1="250" x2="475" y2="298"/>
+  <text x="482" y="279" class="lab">allowed</text>
+  <!-- refused -->
+  <path class="dash" d="M340,240 C300,250 290,262 262,268"/>
+  <text x="270" y="290" class="rlab">refused:</text>
+  <text x="270" y="304" class="rlab">$0, no call</text>
+  <!-- claude -> reply -->
+  <line class="ln" x1="475" y1="404" x2="475" y2="448"/>
+  <text x="482" y="431" class="lab">final answer</text>
+  <!-- reply -> app -->
+  <path class="ln" d="M340,485 L230,485 L230,300"/>
+  <text x="240" y="462" class="lab">checked reply</text>
+  <text x="240" y="476" class="lab">+ disclaimer</text>
+  <path class="dash" d="M400,520 C380,560 300,560 260,530"/>
+  <text x="262" y="572" class="rlab">blocked: safe fallback shown</text>
+
+  <!-- column C: tools -->
+  <rect class="box guard" x="700" y="300" width="250" height="104"/>
+  <circle class="badge" cx="716" cy="316" r="11"/><text x="716" y="320" text-anchor="middle" class="bt">3</text>
+  <text x="830" y="323" text-anchor="middle" class="t">Tool runner (tools.py)</text>
+  <text x="825" y="343" text-anchor="middle" class="small">allow-list · argument schemas</text>
+  <text x="825" y="359" text-anchor="middle" class="small">session must belong to the user</text>
+  <text x="825" y="375" text-anchor="middle" class="small">≤ 8 tool calls per message</text>
+  <text x="825" y="391" text-anchor="middle" class="small">errors go back to Claude, never raise</text>
+
+  <path class="ln" d="M610,335 L698,335"/>
+  <text x="620" y="327" class="lab">tool_use</text>
+  <path class="ln" d="M698,372 L612,372"/>
+  <text x="620" y="390" class="lab">tool_result</text>
+
+  <rect class="box code" x="700" y="440" width="250" height="150"/>
+  <text x="825" y="462" text-anchor="middle" class="t">Eight tools</text>
+  <text x="716" y="484" class="small">build_digest · get_digest</text>
+  <text x="716" y="502" class="small">fetch_headlines · classify_headlines</text>
+  <text x="716" y="520" class="small">escalate_to_llm</text>
+  <text x="716" y="538" class="small">find_similar (only earlier news)</text>
+  <text x="716" y="556" class="small">explain_rating · changes_since_last</text>
+  <text x="716" y="578" class="small" font-style="italic">all through backend.py; errors are safe text</text>
+  <line class="ln" x1="825" y1="404" x2="825" y2="438"/>
+
+  <!-- column D: memory -->
+  <rect class="panel" x="1000" y="80" width="250" height="510"/>
+  <text x="1016" y="100" class="ptitle">MEMORY (SQLITE)</text>
+  <rect class="box data" x="1016" y="112" width="218" height="66"/>
+  <text x="1125" y="134" text-anchor="middle" class="t">User memory</text>
+  <text x="1125" y="152" text-anchor="middle" class="small">watchlist, preferences, saved</text>
+  <text x="1125" y="168" text-anchor="middle" class="small">digests, headlines already shown</text>
+  <rect class="box data" x="1016" y="192" width="218" height="66"/>
+  <text x="1125" y="214" text-anchor="middle" class="t">Session ledger</text>
+  <text x="1125" y="232" text-anchor="middle" class="small">$2.50 cap, fixed at creation;</text>
+  <text x="1125" y="248" text-anchor="middle" class="small">reserve worst case, then settle</text>
+  <rect class="box data" x="1016" y="272" width="218" height="66"/>
+  <text x="1125" y="294" text-anchor="middle" class="t">LLM answer cache</text>
+  <text x="1125" y="312" text-anchor="middle" class="small">teacher labels + paid live answers;</text>
+  <text x="1125" y="328" text-anchor="middle" class="small">never pay twice for a headline</text>
+  <rect class="box data" x="1016" y="352" width="218" height="66"/>
+  <text x="1125" y="374" text-anchor="middle" class="t">Similarity index</text>
+  <text x="1125" y="392" text-anchor="middle" class="small">MiniLM embeddings for retrieval;</text>
+  <text x="1125" y="408" text-anchor="middle" class="small">filtered to before a date</text>
+  <rect class="box data" x="1016" y="432" width="218" height="66"/>
+  <text x="1125" y="454" text-anchor="middle" class="t">News store</text>
+  <text x="1125" y="472" text-anchor="middle" class="small">43,296 public headlines, 2009–2020,</text>
+  <text x="1125" y="488" text-anchor="middle" class="small">replayed "as of" a chosen date</text>
+  <rect class="box data" x="1016" y="512" width="218" height="66"/>
+  <text x="1125" y="534" text-anchor="middle" class="t">Conversation state</text>
+  <text x="1125" y="552" text-anchor="middle" class="small">append-only message history,</text>
+  <text x="1125" y="568" text-anchor="middle" class="small">ids cited so far (app session)</text>
+  <path class="ln" d="M950,500 L998,500"/>
+  <path class="ln" d="M610,312 L655,312 L655,225 L998,225"/>
+  <text x="668" y="217" class="lab">every Claude call: reserve the worst case, then settle</text>
+
+  <!-- bottom: digest pipeline -->
+  <rect class="panel" x="340" y="630" width="910" height="230"/>
+  <text x="356" y="650" class="ptitle">BUILD_DIGEST: THE ROUTING WORKFLOW (digest.py)</text>
+  <rect class="box code" x="356" y="668" width="150" height="66"/>
+  <text x="431" y="692" text-anchor="middle" class="t">Fetch</text>
+  <text x="431" y="712" text-anchor="middle" class="small">tickers × date range</text>
+  <rect class="box code" x="536" y="668" width="170" height="66"/>
+  <text x="621" y="690" text-anchor="middle" class="t">Student (FinBERT)</text>
+  <text x="621" y="708" text-anchor="middle" class="small">3 labels + calibrated</text>
+  <text x="621" y="724" text-anchor="middle" class="small">confidence, ~58 ms, free</text>
+  <polygon points="806,668 866,701 806,734 746,701" fill="#fff" stroke="#444" stroke-width="1.2"/>
+  <text x="806" y="698" text-anchor="middle" class="small">sure?</text>
+  <text x="806" y="712" text-anchor="middle" class="small">≥ 0.5647</text>
+  <rect class="box llm" x="896" y="740" width="190" height="74"/>
+  <text x="991" y="762" text-anchor="middle" class="t">escalate_to_llm</text>
+  <text x="991" y="780" text-anchor="middle" class="small">claude-opus-5 (the teacher):</text>
+  <text x="991" y="796" text-anchor="middle" class="small">cache first, then a capped call</text>
+  <rect class="box code" x="1106" y="668" width="130" height="66"/>
+  <text x="1171" y="692" text-anchor="middle" class="t">Rank, save</text>
+  <text x="1171" y="712" text-anchor="middle" class="small">materiality first;</text>
+  <text x="1171" y="726" text-anchor="middle" class="small">filter by preferences</text>
+  <line class="ln" x1="506" y1="701" x2="534" y2="701"/>
+  <line class="ln" x1="706" y1="701" x2="744" y2="701"/>
+  <line class="ln" x1="866" y1="701" x2="1104" y2="701"/>
+  <text x="900" y="693" class="lab">yes (~80%): keep the student's labels</text>
+  <path class="ln" d="M806,734 L806,777 L894,777"/>
+  <text x="812" y="764" class="lab">no (~20%)</text>
+  <path class="ln" d="M1086,770 L1150,770 L1150,736"/>
+  <path class="dash" d="M991,814 L991,838 L1200,838 L1200,736"/>
+  <text x="1000" y="852" class="rlab">failed / over budget: keep student label, flagged</text>
+  <path class="ln" d="M825,590 L825,612 L431,612 L431,666"/>
+  <text x="560" y="606" class="lab">build_digest runs this pipeline</text>
+
+  <!-- bottom-left: newsletter -->
+  <rect class="panel" x="40" y="630" width="270" height="230"/>
+  <text x="56" y="650" class="ptitle">DAILY NEWSLETTER (newsletter.py)</text>
+  <rect class="box code" x="56" y="664" width="238" height="54"/>
+  <text x="175" y="686" text-anchor="middle" class="t">Build from the watchlist</text>
+  <text x="175" y="704" text-anchor="middle" class="small">same pipeline, cache only, $0 cap</text>
+  <rect class="box guard" x="56" y="740" width="238" height="74"/>
+  <circle class="badge" cx="72" cy="756" r="11"/><text x="72" y="760" text-anchor="middle" class="bt">5</text>
+  <text x="180" y="760" text-anchor="middle" class="t">Newsletter checks</text>
+  <text x="175" y="779" text-anchor="middle" class="small">confirmed own address, once a day,</text>
+  <text x="175" y="795" text-anchor="middle" class="small">escaped text, unsubscribe line</text>
+  <line class="ln" x1="175" y1="718" x2="175" y2="738"/>
+</svg>

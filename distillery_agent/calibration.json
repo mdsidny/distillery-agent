@@ -1,0 +1,15 @@
+{
+  "checkpoint_sha256": "18464ee0de3e8735d3945cd34785d0d04af4f6c81814247920d804f91850f215",
+  "temperatures": {
+    "category": 1.130518579265328,
+    "materiality": 1.3162241427128503,
+    "direction": 1.3031097427808707
+  },
+  "routing": {
+    "cutoff": 0.5647413730621338,
+    "escalate_share_on_fit_split": 0.2,
+    "rule": "escalate when min over fields of calibrated top probability < cutoff"
+  },
+  "fitted_on": "2018 validation year, 5953 headlines, NLL against teacher labels",
+  "fitted_at": "2026-12-03T01:22:35+00:00"
+}

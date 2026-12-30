@@ -1,0 +1,23 @@
+{
+  "file": "teacher_full.jsonl",
+  "what": "Teacher labels the student was distilled from: one {category, materiality, direction} per headline uid.",
+  "rows": 43796,
+  "note": "43,296 corpus labels plus 500 repeated headlines from the teacher self-consistency probe. Each repeat carries its corpus row's uid plus the suffix '_dup', so all 43,796 uids are distinct: drop uids ending in '_dup' to get one label per headline, as the pipeline does. The repeats are not extra training data.",
+  "sha256": "f5afb66c4ac513153eecea633926b4b3b0252208ac3b9755c78797f1be1b9c7c",
+  "teacher_model": "claude-opus-5",
+  "effort": "low",
+  "label_sets": {
+    "category": ["merger", "dilution", "clinical", "earnings", "contract", "guidance", "legal", "insider", "analyst", "other"],
+    "materiality": ["low", "medium", "high"],
+    "direction": ["bull", "bear", "neutral"]
+  },
+  "source": {
+    "repo": "Ron074/distillery-news",
+    "path": "data/labels/teacher_full.jsonl",
+    "pipeline_commit": "5f86c16",
+    "produced_by": "code/teacher_label.py, Anthropic Batch API",
+    "corpus": "FNSPID public financial news headlines, 2009-2020, 5,223 tickers"
+  },
+  "copied_at": "2026-11-12",
+  "why_committed": "A 6 MB dependency four people need on day one. Committing it means cloning is enough to run the agent, and pins the demo to the exact labels it was built against. The pipeline remains the source of truth: if it ever relabels, re-copy and update sha256 here rather than editing this file in place."
+}

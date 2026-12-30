@@ -1,0 +1,41 @@
+# --- secrets: keys load from an external .env, never committed ---
+.env
+*.env
+
+# --- data: obtained from the pipeline repo or public sources, with one exception ---
+# The teacher labels are committed deliberately: 6 MB, needed by every teammate on day
+# one, and pinning them keeps the demo reproducible. Git cannot re-include a file inside
+# an excluded directory, so the path is opened up level by level before the exception.
+data/*
+!data/labels/
+data/labels/*
+*.csv
+*.jsonl
+*.parquet
+*.sqlite
+*.db
+!data/labels/teacher_full.jsonl
+!data/labels/teacher_full.manifest.json
+
+# --- model weights and indexes (large) ---
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+*.faiss
+*.index
+
+# --- logs / runtime scratch ---
+*.log
+.streamlit/secrets.toml
+
+# --- python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# --- os ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,30 @@
+# For a CPU-only machine install torch from the CPU wheel index first (much smaller), then the rest:
+#
+#     python -m venv .venv
+#     .venv/Scripts/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+#     .venv/Scripts/python -m pip install -r requirements.txt
+#
+# (On macOS/Linux the interpreter is .venv/bin/python.)
+
+# student model and similarity index
+torch>=2.4
+transformers>=4.46
+numpy>=1.26
+
+# escalate_to_llm (claude-opus-5) and the chat brain (claude-opus-5-5); the key comes from .env, never
+# from code. 2.16 is the version the chat's request (fallbacks, betas) was tested with.
+anthropic>=2.16
+
+# front end (streamlit run app.py); the newsletter's email uses only the standard library
+streamlit>=1.50
+
+# Firebase login: verifies Firebase ID tokens against Google's public keys (brings cryptography)
+google-auth>=2.30
+
+# calibration and the evaluation scripts
+scipy>=1.11
+pandas>=2.1
+scikit-learn>=1.4
+
+# tests
+pytest>=8
