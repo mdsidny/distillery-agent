@@ -5,8 +5,7 @@ the ones it is unsure of.*
 
 **Topics in Computer Science — final project.**
 
-Team project by Md Siddique, Ron, Elijah and Lookman. My part (Md): most of the backend. Built with AI
-coding tools.
+Team project by Md Siddique, Ron, Elijah and Lookman. My part (Md): most of the backend.
 
 ---
 
