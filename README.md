@@ -3,8 +3,6 @@
 *A news-screening agent: a small model we trained reads every headline, and a frontier LLM reads only
 the ones it is unsure of.*
 
-**Topics in Computer Science — final project.**
-
 Team project by Md Siddique, Ron, Elijah and Lookman. My part (Md): most of the backend.
 
 ---

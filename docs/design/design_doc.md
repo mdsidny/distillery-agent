@@ -1,6 +1,6 @@
 # Distillery Agent: design document
 
-*Topics in Computer Science, final project. Ronald Fraser, MD Siddique, Elijah Espinal, Lookman Mustapha.*
+*Team project. Ronald Fraser, MD Siddique, Elijah Espinal, Lookman Mustapha.*
 
 **Contents:**
 1. What the agent does
