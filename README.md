@@ -37,6 +37,17 @@ we counted them all as right, the score would be 80.5%, which is the upper bound
 
 Full reports: [backend](results/backend_eval.md) and [agent](results/agent_eval.md).
 
+## Data and model
+| | |
+|---|---|
+| **Data** | 43,296 public financial headlines from FNSPID, from 2009-07-21 to 2020-06-11 |
+| **Labels** | Made by `claude-opus-5`. *Category:* what kind of news, one of ten, such as merger, earnings or legal. *Materiality:* how much it could move the stock (low, medium or high). *Direction:* good news (bull), bad news (bear) or neutral |
+| **Model** | FinBERT, fine-tuned to copy those labels. This is called distillation |
+| **Split by year** | Training: 2009 to 2017. Validation: 2018 (5,953 headlines). Testing: 2019 to 2020 (8,591 headlines). Near-duplicate headlines were removed first |
+| **Speed and size** | About 23 ms per headline on a laptop CPU (Apple M4). The model file is 419 MB |
+| **Where it was trained** | In the pipeline repository, Ron074/distillery-news |
+| **Not in this repo** | The headline text and the trained model |
+
 ## Try it in demo mode (Mac/Linux)
 Demo mode uses made-up sample headlines. It needs no model, no data files and no API key. You need Python
 3.11 or newer. In a terminal, in the project folder:
@@ -88,10 +99,8 @@ available on request (see
 
 In chat, Claude picks the tools, but code enforces the budget, permissions and safety checks.
 
-The small model is a FinBERT student distilled from `claude-opus-5`'s labels on 43,296 public financial
-headlines. That work, and how well the student matches its teacher, lives in the pipeline repository,
-Ron074/distillery-news. This repository builds the agent around it: the tools, memory, routing, guardrails,
-front end and evaluation.
+This repository builds the agent around the small model: the tools, memory, routing, guardrails, front end
+and evaluation. How well the model matches its teacher is covered in the pipeline repository.
 
 More: [design document](docs/design/design_doc.md), with the flow graph and threat model, and
 [real chat transcripts](docs/design/transcripts.md).
